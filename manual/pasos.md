@@ -8,7 +8,7 @@ Sigue estos pasos en orden. Cada uno tiene una acción y una descripción de lo 
 
 Necesitas:
 - Una cuenta de Google (Gmail)
-- Una cuenta en Cloudflare (es gratis, la creas en el Paso 6)
+- Una cuenta en Cloudflare (gratuita, la creas en el Paso 6)
 - Tu teléfono con WhatsApp
 
 No necesitas saber programar.
@@ -31,9 +31,9 @@ Ponle nombre arriba a la izquierda, por ejemplo: `Mi tienda de café`.
 Ve a **Archivo → Importar → pestaña Subir** y arrastra el archivo `plantilla-tienda.csv`.
 
 En la ventana que aparece elige:
-- **Ubicación de la importación:** Reemplazar hoja actual *(por confirmar con captura)*
-- **Tipo de separador:** Detectar automáticamente *(por confirmar con captura)*
-- **Convertir texto en números, fechas y fórmulas:** DESMARCADA *(por confirmar con captura)*
+- **Importar ubicación:** Reemplazar hoja de cálculo
+- **Tipo de separador:** Detectar automáticamente
+- **Convertir el texto en números, fechas y fórmulas:** DESMARCADA
 
 La casilla de conversión va desmarcada para que tu número de WhatsApp y tus precios queden exactamente como los escribes.
 
@@ -105,13 +105,14 @@ En la hoja de Google, haz clic en **Archivo → Compartir → Publicar en la web
 > La ventana de "Publicar en la web" antes de hacer clic en Publicar.
 > Guárdala como `08_publicar_en_la_web.png`.
 
-En el menú de la izquierda elige **la pestaña de tu hoja** (si solo tienes una pestaña, ya está seleccionada).
+En el recuadro de la izquierda cambia *Todo el documento* por **la pestaña de tu hoja**
+(si solo tienes una pestaña, ya está seleccionada).
 
-En el menú de la derecha elige **Valores separados por comas (.csv)**.
+En el recuadro de la derecha cambia *Página web* por **Valores separados por comas (.csv)**.
 
 Haz clic en el botón **Publicar**.
 
-Aparece un aviso que dice "¿Publicar este contenido?". Haz clic en **Aceptar**.
+Si aparece un aviso de confirmación, acepta.
 
 Copia el enlace largo que aparece debajo. Empieza con:
 `https://docs.google.com/spreadsheets/d/...`
@@ -171,14 +172,13 @@ Guarda el archivo (Ctrl+S en Windows, Cmd+S en Mac).
 
 ---
 
-## Paso 6 — Sube tu tienda a Cloudflare Pages
+## Paso 6 — Sube tu tienda a Cloudflare
 
-> **¿Por qué Cloudflare Pages?**
+> **¿Por qué Cloudflare?**
 > El plan gratuito permite uso comercial.
-> El Acuerdo de Suscripción (actualizado sept. 2025, §2.2.1) solo prohíbe
-> procesar tarjetas de crédito en el plan gratuito, que no aplica aquí.
-> Fuente: [cloudflare.com/terms](https://www.cloudflare.com/terms/) ·
-> Límites de Pages: [developers.cloudflare.com/pages/platform/limits](https://developers.cloudflare.com/pages/platform/limits/)
+> Entre otras reglas, sus términos prohíben recopilar datos de tarjetas en sitios del plan gratuito,
+> lo que no aplica a esta tienda (los pagos se coordinan por WhatsApp).
+> Fuente: [cloudflare.com/terms](https://www.cloudflare.com/terms/)
 
 **Acción:**
 
@@ -191,35 +191,40 @@ Llena tu correo y contraseña.
 > Pantalla del registro de Cloudflare (sin contraseñas visibles).
 > Guárdala como `10_registro_cloudflare.png`.
 
-**Después, sube con Direct Upload:**
+**Después, sube tus archivos estáticos:**
 
-> ⚠️ El menú de Cloudflare suele mostrar **Workers** primero.
-> Busca la pestaña **Pages** — puede estar en el menú lateral izquierdo.
-
-1. En el menú lateral, haz clic en **Workers & Pages**.
-2. Haz clic en el botón **Create**.
-3. Elige la pestaña **Pages**.
-4. Selecciona **Direct Upload**.
-   *(Guía oficial: [developers.cloudflare.com/pages/get-started/direct-upload](https://developers.cloudflare.com/pages/get-started/direct-upload/))*
+1. En el menú lateral, haz clic en **Compute → Workers & Pages**.
+2. Haz clic en el botón **Create application**.
+3. En la sección *Make something new*, elige **Upload your static files**.
 
 📸 *Captura que tú debes tomar:*
-> Pantalla de Cloudflare Pages con "Direct Upload" seleccionado.
-> Guárdala como `11_cloudflare_pages_subir.png`.
+> Pantalla con "Upload your static files" seleccionado.
+> Guárdala como `11_cloudflare_upload_static_files.png`.
 
-5. Ponle un nombre a tu tienda, por ejemplo `mi-cafe`.
-6. Arrastra la carpeta `cafe-directo-tienda` al recuadro que aparece, o comprime la carpeta en `.zip` y súbela:
-   - En Windows: clic derecho → **Comprimir en archivo ZIP**
-   - En Mac: clic derecho → **Comprimir**
-7. Haz clic en **Deploy site**.
+4. Arrastra la carpeta `cafe-directo-tienda` al recuadro
+   *Drag in or click to upload a file or folder*.
+   También puedes subir el `.zip`; Cloudflare lo descomprime solo.
+5. Revisa que aparezcan `config.js`, `index.html`, `css/`, `datos/` y `js/`.
+6. En el campo **Worker name** escribe el nombre de tu tienda
+   (solo minúsculas, números y guiones, por ejemplo `mi-cafe`).
+
+📸 *Captura que tú debes tomar:*
+> Pantalla con los archivos subidos y el Worker name escrito, antes de Deploy.
+> Guárdala como `11b_cloudflare_archivos_y_deploy.png`.
+
+7. Haz clic en **Deploy**.
 
 > **Lo que ves al terminar:**
-> Cloudflare muestra "Success" y una dirección del tipo:
-> `https://mi-cafe.pages.dev`
-> Esa es la dirección de tu tienda. Compártela con tus clientes.
+> Cloudflare muestra la URL de tu tienda, del tipo:
+> `https://mi-cafe.TU-SUBDOMINIO.workers.dev`
+> El botón **Visit** abre la tienda. Comparte esa dirección con tus clientes.
 
 📸 *Captura que tú debes tomar:*
-> Pantalla de confirmación de Cloudflare con la URL de tu tienda.
+> Pantalla de confirmación de Cloudflare con la URL de tu tienda (subdominio difuminado).
 > Guárdala como `12_tienda_publicada_cloudflare.png`.
+
+**Para actualizar tu tienda en el futuro:**
+Ve a **Workers & Pages → tu tienda → New deployment** y sube los archivos otra vez.
 
 ---
 
@@ -239,9 +244,9 @@ Toca **Pedir por WhatsApp**.
 📸 *Captura que tú debes tomar:*
 > Tu tienda abierta en el celular, con un producto en el carrito.
 > Guárdala como `13_tienda_en_celular.png`.
->
-> El mensaje de WhatsApp ya escrito, antes de enviarlo.
-> Guárdala como `14_mensaje_en_whatsapp.png`.
+
+![Ejemplo de mensaje generado](../manual/capturas/05_mensaje_whatsapp.png)
+*Así se ve el mensaje en WhatsApp antes de enviarlo.*
 
 ---
 
@@ -255,6 +260,10 @@ La página se actualiza sola cada vez que alguien la abre.
 ---
 
 ## Si algo falla
+
+**Se creó otra hoja en vez de llenar la mía**
+→ Al importar, Google propone "Crear nueva hoja de cálculo" si detecta que ya hay datos.
+→ En **Importar ubicación** elige **Reemplazar hoja de cálculo**.
 
 **Los acentos salen raros (Ã©, Ã±) en tu hoja**
 → Abriste el archivo con Excel o Numbers antes de importarlo, lo que cambió la codificación.
@@ -283,7 +292,7 @@ La página se actualiza sola cada vez que alguien la abre.
 
 **Subí el archivo a Cloudflare pero los cambios no aparecen**
 → Espera 2 a 3 minutos y recarga la página.
-→ Si sigue igual, vuelve a subir el archivo actualizado en Cloudflare Pages.
+→ Si sigue igual, ve a **Workers & Pages → tu tienda → New deployment** y sube los archivos otra vez.
 
 ---
 

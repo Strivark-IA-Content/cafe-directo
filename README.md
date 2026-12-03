@@ -32,7 +32,7 @@ recibir pedidos por WhatsApp, sin necesidad de programar ni contratar a nadie.
    No la abras con Excel ni Numbers antes de importarla.
 2. Abre **sheets.new** con tu cuenta de Google y ponle nombre.
 3. Ve a **Archivo → Importar → Subir** y arrastra el CSV.
-4. En la ventana de importación elige: *Reemplazar hoja actual*, *Detectar automáticamente*, y **desmarca** *Convertir texto en números, fechas y fórmulas*.
+4. En la ventana de importación elige: *Importar ubicación → Reemplazar hoja de cálculo*, *Tipo de separador → Detectar automáticamente*, y **desmarca** *Convertir el texto en números, fechas y fórmulas*.
 5. Haz clic en **Importar datos**.
 
 La hoja es tuya y vive en tu cuenta. Nosotros no vemos tus datos.
@@ -70,13 +70,14 @@ No borres las comillas ni el punto y coma.
 
 **Paso 6 — Sube tu tienda a internet**
 
-Recomendamos **Cloudflare Pages** (gratuito, permite uso comercial, carga rápido en México):
+Recomendamos **Cloudflare** (gratuito, permite uso comercial, carga rápido en México):
 
 1. Crea una cuenta en [cloudflare.com](https://www.cloudflare.com) *(gratuita)*.
-2. Ve a **Workers & Pages → Create → Pages → Direct Upload**.
-   *(El menú muestra Workers primero; busca la pestaña Pages.)*
-3. Comprime tu carpeta en `.zip` y arrástrala, o selecciónala.
-4. Cloudflare te da una URL del tipo `tu-tienda.pages.dev`.
+2. Ve a **Compute → Workers & Pages → Create application**.
+3. Elige **Upload your static files**.
+4. Arrastra tu carpeta o el `.zip`; Cloudflare lo descomprime solo.
+5. Escribe el nombre de tu tienda en **Worker name** y haz clic en **Deploy**.
+6. Te da una URL del tipo `tu-tienda.TU-SUBDOMINIO.workers.dev`.
 
 ¡Listo! Cuando cambies precios en la hoja, la página se actualiza sola.
 
@@ -84,7 +85,7 @@ Recomendamos **Cloudflare Pages** (gratuito, permite uso comercial, carga rápid
 
 ## Manual completo
 
-**Manual PDF:** [Descargar]({{ENLACE_PDF}})
+**Manual PDF:** [Descargar](manual/manual-tienda-cafe.pdf)
 
 ---
 
@@ -92,7 +93,7 @@ Recomendamos **Cloudflare Pages** (gratuito, permite uso comercial, carga rápid
 
 | Proveedor | Uso comercial | Plan gratis | Verificado |
 |---|---|---|---|
-| **Cloudflare Pages** | ✅ Sí | Sin límite de tráfico para estáticos | [cloudflare.com/terms](https://www.cloudflare.com/terms/) · sept. 2025 |
+| **Cloudflare (Workers, sitio estático)** | ✅ Sí | Sin límite de tráfico para estáticos | [cloudflare.com/terms](https://www.cloudflare.com/terms/) · sept. 2025 |
 | **Netlify** | ✅ Sí | 100 GB tráfico/mes | [netlify.com/pricing](https://www.netlify.com/pricing/) · dic. 2026 |
 | **Render** | ✅ Sí | 100 GB tráfico/mes | [render.com/pricing](https://render.com/pricing) · dic. 2026 |
 
