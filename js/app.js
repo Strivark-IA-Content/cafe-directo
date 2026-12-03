@@ -22,7 +22,7 @@ function parsearCSV(texto) {
   const filas = [];
   for (let i = 1; i < lineas.length; i++) {
     const valores = parsearFila(lineas[i]);
-    if (valores.every(v => v === "")) continue; // fila vacía
+    if (valores.every(v => v === "")) continue;
     const fila = {};
     encabezados.forEach((h, idx) => { fila[h.trim()] = (valores[idx] || "").trim(); });
     filas.push(fila);
@@ -38,7 +38,7 @@ function parsearFila(linea) {
     const c = linea[i];
     if (c === '"' && !dentroComillas) { dentroComillas = true; continue; }
     if (c === '"' && dentroComillas) {
-      if (linea[i + 1] === '"') { actual += '"'; i++; continue; } // comilla escapada
+      if (linea[i + 1] === '"') { actual += '"'; i++; continue; }
       dentroComillas = false;
       continue;
     }
@@ -49,26 +49,45 @@ function parsearFila(linea) {
   return campos;
 }
 
+/* ── Google Drive: extrae el ID del enlace de compartir ──────────────────── */
+function extraerIdDrive(url) {
+  if (!url) return null;
+  let m = url.match(/\/d\/([a-zA-Z0-9_-]+)/);       // /file/d/ID/view
+  if (!m) m = url.match(/[?&]id=([a-zA-Z0-9_-]+)/); // open?id=ID
+  return m ? m[1] : null;
+}
+
+/* Convierte cualquier enlace de Drive al formato thumbnail.
+   Si la URL no es de Drive, la devuelve sin cambios. */
+function normalizarFotoUrl(url) {
+  const id = extraerIdDrive(url);
+  return id ? `https://drive.google.com/thumbnail?id=${id}&sz=w800` : (url || "");
+}
+
+/* ── Normalizar número de WhatsApp ─────────────────────────────────────────── */
+function normalizarNumeroWA(raw) {
+  let num = String(raw || "").replace(/\D/g, "");
+  if (num.length === 10) num = "52" + num; // número sin código de país → México
+  return num;
+}
+
 /* ── Cargar datos ─────────────────────────────────────────────────────────── */
 async function cargarDatos() {
-  // 1. Intentar hoja de Google configurada
   if (typeof HOJA_URL === "string" && HOJA_URL.trim() !== "") {
     try {
       const r = await fetch(HOJA_URL, { cache: "no-cache" });
       if (r.ok) return { csv: await r.text(), fuente: "hoja" };
     } catch (_) { /* sigue */ }
   }
-  // 2. Intentar archivo local de respaldo
   try {
     const r = await fetch("./datos/ejemplo.csv", { cache: "no-cache" });
     if (r.ok) return { csv: await r.text(), fuente: "archivo" };
   } catch (_) { /* sigue */ }
-  // 3. Usar datos incrustados
   return { csv: CSV_RESPALDO, fuente: "incrustado" };
 }
 
 /* ── Estado de la aplicación ──────────────────────────────────────────────── */
-let carrito = {}; // { indiceProducto: cantidad }
+let carrito = {};
 let productos = [];
 let configuracion = {};
 
@@ -83,7 +102,6 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
     return;
   }
 
-  // Separar config y productos; ignorar filas con tipo desconocido o mal escritas
   filas.forEach(f => {
     if (f.tipo === "config" && f.clave) {
       configuracion[f.clave.trim()] = f.valor || "";
@@ -95,7 +113,9 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
           descripcion: f.descripcion || "",
           presentacion: f.presentacion || "",
           precio,
-          foto_url: f.foto_url || "",
+          foto_url: normalizarFotoUrl(f.foto_url || ""),
+          foto_fallback: extraerIdDrive(f.foto_url || "")
+            ? `https://lh3.googleusercontent.com/d/${extraerIdDrive(f.foto_url)}` : "",
           activo: (f.activo || "").toLowerCase() === "sí" || (f.activo || "").toLowerCase() === "si"
         });
       }
@@ -104,8 +124,10 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
 
   productos = productos.filter(p => p.activo);
 
-  if (fuente !== "hoja") document.body.classList.add("datos-respaldo");
-  if ((configuracion.modo_demo || "").toLowerCase() === "sí") document.body.classList.add("modo-demo");
+  const esDemo = (configuracion.modo_demo || "").toLowerCase() === "sí";
+  if (esDemo) document.body.classList.add("modo-demo");
+  // Aviso azul solo cuando NO es demo y los datos no vienen de la hoja
+  if (fuente !== "hoja" && !esDemo) document.body.classList.add("datos-respaldo");
 
   aplicarConfiguracion();
   renderizarCatalogo();
@@ -116,18 +138,15 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
 
 /* ── Aplicar configuración visual ────────────────────────────────────────── */
 function aplicarConfiguracion() {
-  // Título de la página
   const nombre = configuracion.nombre_productor || "Tienda de café";
   document.title = nombre;
-
-  // Portada
   document.getElementById("portada-nombre").textContent = nombre;
+
   if (configuracion.foto_portada) {
     document.getElementById("portada").style.backgroundImage =
-      `url("${configuracion.foto_portada}")`;
+      `url("${normalizarFotoUrl(configuracion.foto_portada)}")`;
   }
 
-  // Historia
   const hEl = document.getElementById("historia-texto");
   if (configuracion.historia) {
     hEl.textContent = configuracion.historia;
@@ -135,7 +154,6 @@ function aplicarConfiguracion() {
     document.getElementById("historia").hidden = true;
   }
 
-  // Cómo pagar
   const pEl = document.getElementById("como-pagar-texto");
   if (configuracion.como_pagar) {
     pEl.textContent = configuracion.como_pagar;
@@ -143,22 +161,18 @@ function aplicarConfiguracion() {
     document.getElementById("como-pagar").hidden = true;
   }
 
-  // Pie
   const ubEl = document.getElementById("pie-ubicacion");
   const hoEl = document.getElementById("pie-horario");
   if (configuracion.ubicacion) ubEl.textContent = "📍 " + configuracion.ubicacion;
   if (configuracion.horario) hoEl.textContent = "🕐 " + configuracion.horario;
 
-  // Marca Strivark
   const marca = document.getElementById("strivark-marca");
   if ((configuracion.marca_strivark || "").toLowerCase() !== "sí") {
     if (marca) marca.hidden = true;
   }
 
-  // Color de acento
   if (configuracion.color_principal && /^#[0-9a-fA-F]{3,8}$/.test(configuracion.color_principal)) {
     document.documentElement.style.setProperty("--acento", configuracion.color_principal);
-    // Generar versión oscura simple (10% más oscura)
     document.documentElement.style.setProperty("--acento-oscuro", configuracion.color_principal);
   }
 }
@@ -176,8 +190,12 @@ function renderizarCatalogo() {
     li.className = "tarjeta";
     li.dataset.idx = i;
 
+    const onerror = p.foto_fallback
+      ? ` onerror="if(this.dataset.tried){this.style.display='none';}else{this.dataset.tried=1;this.src='${escaparAtributo(p.foto_fallback)}';}"`
+      : "";
+
     const fotoHTML = p.foto_url
-      ? `<img class="tarjeta-foto" src="${escaparAtributo(p.foto_url)}" alt="${escaparAtributo(p.nombre)}" loading="lazy" width="100" height="100">`
+      ? `<img class="tarjeta-foto" src="${escaparAtributo(p.foto_url)}" alt="${escaparAtributo(p.nombre)}" loading="lazy" width="100" height="100"${onerror}>`
       : `<div class="tarjeta-foto-vacia" role="img" aria-label="${escaparAtributo(p.nombre)}">☕</div>`;
 
     li.innerHTML = `
@@ -198,7 +216,6 @@ function renderizarCatalogo() {
     lista.appendChild(li);
   });
 
-  // Delegación de eventos
   lista.addEventListener("click", e => {
     const btn = e.target.closest(".btn-contador");
     if (!btn) return;
@@ -220,13 +237,9 @@ function actualizarResumen() {
   const indices = Object.keys(carrito).map(Number);
   const hayProductos = indices.length > 0;
 
-  const resumen = document.getElementById("resumen");
-  const form = document.getElementById("formulario");
-  const flotante = document.getElementById("btn-flotante");
-
-  resumen.classList.toggle("visible", hayProductos);
-  form.classList.toggle("visible", hayProductos);
-  flotante.classList.toggle("visible", hayProductos);
+  document.getElementById("resumen").classList.toggle("visible", hayProductos);
+  document.getElementById("formulario").classList.toggle("visible", hayProductos);
+  document.getElementById("btn-flotante").classList.toggle("visible", hayProductos);
 
   if (!hayProductos) return;
 
@@ -279,21 +292,26 @@ function armarMensajeWA(carritoLocal, productosLocal, nombre, zona, tipoEntrega)
   return lineas.join("\n");
 }
 
+/* En modo demo, el botón abre WhatsApp sin número para que nadie reciba
+   mensajes de prueba por error. El usuario elige a quién mandarlo. */
 function construirEnlaceWA(mensaje) {
-  const num = (configuracion.whatsapp || "").replace(/\D/g, "");
+  const esBrowser = typeof document !== "undefined";
+  const esDemo = esBrowser && document.body.classList.contains("modo-demo");
+  const num = normalizarNumeroWA(configuracion.whatsapp || "");
+  if (esDemo || !num) {
+    return `https://wa.me/?text=${encodeURIComponent(mensaje)}`;
+  }
   return `https://wa.me/${num}?text=${encodeURIComponent(mensaje)}`;
 }
 
 /* ── Inicialización del DOM (solo en navegador) ───────────────────────────── */
 if (typeof document !== "undefined") {
-  /* Botón flotante → scroll al formulario */
   document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("btn-flotante").addEventListener("click", () => {
       document.getElementById("formulario").scrollIntoView({ behavior: "smooth" });
     });
   });
 
-  /* Envío del formulario */
   document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("form-pedido").addEventListener("submit", e => {
       e.preventDefault();
@@ -318,22 +336,20 @@ if (typeof document !== "undefined") {
   });
 }
 
-/* ── Vista de prueba (solo para Fase 3 / Playwright) ─────────────────────── */
+/* ── Vista de prueba (Playwright) ────────────────────────────────────────── */
 function obtenerMensajeDecodificado() {
   const nombre = document.getElementById("campo-nombre").value.trim() || "visitante";
-  const zona = document.getElementById("campo-zona").value.trim() || "sin colonia";
+  const zona   = document.getElementById("campo-zona").value.trim() || "sin colonia";
   const entrega = document.querySelector('input[name="entrega"]:checked');
-  const tipo = entrega ? entrega.value : "por confirmar";
+  const tipo   = entrega ? entrega.value : "por confirmar";
   return armarMensajeWA(carrito, productos, nombre, zona, tipo);
 }
 
 /* ── Helpers ──────────────────────────────────────────────────────────────── */
 function escaparHTML(str) {
   return String(str)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 function escaparAtributo(str) {
   return String(str).replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -341,5 +357,8 @@ function escaparAtributo(str) {
 
 /* Exportar para pruebas en Node */
 if (typeof module !== "undefined") {
-  module.exports = { parsearCSV, parsearFila, calcularTotal, armarMensajeWA, construirEnlaceWA };
+  module.exports = {
+    parsearCSV, parsearFila, calcularTotal, armarMensajeWA, construirEnlaceWA,
+    normalizarNumeroWA, normalizarFotoUrl, extraerIdDrive
+  };
 }

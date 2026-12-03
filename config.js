@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
-//  EDITA SOLO ESTA LÍNEA
+//  EDITA SOLO ESTA LÍNEA (Paso 5 del manual)
 //  Pega aquí la dirección de tu hoja de Google Sheets publicada como CSV.
-//  Instrucciones en manual/pasos.md → Paso 2.
+//  Instrucciones completas: descarga el manual en la página del proyecto.
 // ─────────────────────────────────────────────────────────────
 const HOJA_URL = "";

@@ -13,8 +13,7 @@ sin tocar código.
 
 ## Captura de pantalla
 
-<!-- TODO: agregar captura -->
-*(captura próximamente)*
+![Vista de la tienda en móvil](manual/capturas/01_pagina_inicio.png)
 
 ---
 
@@ -25,11 +24,11 @@ recibir pedidos por WhatsApp, sin necesidad de programar ni contratar a nadie.
 
 ---
 
-## Cómo empezar en 5 pasos
+## Cómo empezar
 
 **Paso 1 — Haz tu copia de la hoja de Google**
 
-1. Abre [esta plantilla de Google Sheets](https://docs.google.com/spreadsheets/d/1ejemplo_id_aqui) *(enlace próximamente)*.
+1. Abre [esta plantilla de Google Sheets]({{ENLACE_PLANTILLA}}).
 2. En el menú, haz clic en **Archivo → Hacer una copia**.
 3. La copia queda guardada en tu propio Google Drive.
 
@@ -45,23 +44,33 @@ No cambies los encabezados de las columnas.
 2. Elige la pestaña de tu hoja y el formato **Valores separados por comas (.csv)**.
 3. Haz clic en **Publicar** y copia el enlace que aparece.
 
-**Paso 4 — Pega el enlace en `config.js`**
+**Paso 4 — Descarga tu tienda**
+
+Descarga el paquete listo para usar:
+
+**[Descargar cafe-directo-tienda.zip](https://github.com/Strivark-IA-Content/cafe-directo/releases/latest/download/cafe-directo-tienda.zip)**
+
+Descomprime el archivo. Dentro verás `index.html`, `config.js` y las carpetas `css/`, `js/` y `datos/`.
+
+**Paso 5 — Pega el enlace en `config.js`**
 
 Abre el archivo `config.js` con cualquier editor de texto (hasta el Bloc de notas sirve)
-y reemplaza el texto entre comillas:
+y pega tu enlace entre las comillas:
 
 ```js
-const HOJA_URL = "PEGA_TU_ENLACE_AQUI";
+const HOJA_URL = "";
 ```
 
-**Paso 5 — Sube tu tienda a internet**
+No borres las comillas ni el punto y coma.
+
+**Paso 6 — Sube tu tienda a internet**
 
 Recomendamos **Cloudflare Pages** (gratuito, permite uso comercial, carga rápido en México):
 
 1. Crea una cuenta en [cloudflare.com](https://www.cloudflare.com) *(gratuita)*.
 2. Ve a **Workers & Pages → Create → Pages → Direct Upload**.
-   *(El menú puede mostrar Workers primero; busca la pestaña Pages.)*
-3. Comprime la carpeta de tu tienda en un `.zip` y arrástrala, o selecciónala.
+   *(El menú muestra Workers primero; busca la pestaña Pages.)*
+3. Comprime tu carpeta en `.zip` y arrástrala, o selecciónala.
 4. Cloudflare te da una URL del tipo `tu-tienda.pages.dev`.
 
 ¡Listo! Cuando cambies precios en la hoja, la página se actualiza sola.
@@ -70,33 +79,30 @@ Recomendamos **Cloudflare Pages** (gratuito, permite uso comercial, carga rápid
 
 ## Manual completo
 
-**Manual PDF:** próximamente
+**Manual PDF:** [Descargar]({{ENLACE_PDF}})
 
 ---
 
 ## Hosting recomendado para uso comercial
 
-| Proveedor | Uso comercial | Plan gratis | Términos |
+| Proveedor | Uso comercial | Plan gratis | Verificado |
 |---|---|---|---|
-| **Cloudflare Pages** | ✅ Sí | Sin límite de tráfico para estáticos | [cloudflare.com/terms](https://www.cloudflare.com/terms/) |
-| **Netlify** | ✅ Sí | ~15 GB tráfico/mes | [netlify.com/legal](https://www.netlify.com/legal/self-serve-subscription-agreement/) |
-| **Render** | ✅ Sí | 5 GB tráfico/mes | [render.com/terms](https://render.com/terms) |
+| **Cloudflare Pages** | ✅ Sí | Sin límite de tráfico para estáticos | [cloudflare.com/terms](https://www.cloudflare.com/terms/) · sept. 2025 |
+| **Netlify** | ✅ Sí | 100 GB tráfico/mes | [netlify.com/pricing](https://www.netlify.com/pricing/) · dic. 2026 |
+| **Render** | ✅ Sí | 100 GB tráfico/mes | [render.com/pricing](https://render.com/pricing) · dic. 2026 |
 
 > GitHub Pages y el plan Hobby de Vercel **no** se recomiendan para tiendas:
 > GitHub Pages prohíbe el hosting de negocios en línea y Vercel Hobby es solo para uso personal.
 
 ---
 
-## Cómo obtener un enlace directo para tus fotos
+## Fotos desde Google Drive
 
-Si guardas tus fotos en Google Drive:
+Sube tu foto a Google Drive, abre la foto, haz clic derecho →
+**Compartir → Cualquier persona con el enlace puede ver → Copiar enlace**.
 
-1. Haz clic derecho en la foto → **Compartir → Cualquier persona con el enlace puede ver**.
-2. Copia el enlace. Se verá así:
-   `https://drive.google.com/file/d/ABCDEF123/view`
-3. Reemplaza esa parte por:
-   `https://drive.google.com/uc?id=ABCDEF123&export=download`
-4. Pega esa URL en la columna `foto_url` de tu hoja.
+Pega ese enlace directamente en la columna `foto_url` de tu hoja.
+La tienda convierte el enlace sola — no necesitas cambiar nada.
 
 ---
 
@@ -115,4 +121,4 @@ Si guardas tus fotos en Google Drive:
 
 ---
 
-Hecho por [Azahid García](https://github.com/AzahidGarcia)
+*¿Una duda o un error? Abre un reporte en [github.com/Strivark-IA-Content/cafe-directo/issues](https://github.com/Strivark-IA-Content/cafe-directo/issues)*

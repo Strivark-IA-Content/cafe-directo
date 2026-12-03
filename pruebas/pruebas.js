@@ -7,7 +7,7 @@ const path = require("path");
 const fs = require("fs");
 
 // Cargar módulo como CommonJS (app.js detecta module y exporta)
-const { parsearCSV, calcularTotal, armarMensajeWA } = require("../js/app.js");
+const { parsearCSV, calcularTotal, armarMensajeWA, normalizarNumeroWA, normalizarFotoUrl, extraerIdDrive } = require("../js/app.js");
 
 let ok = 0;
 let fail = 0;
@@ -25,8 +25,8 @@ function afirmar(nombre, condicion, detalle) {
 /* ── 1. El CSV de ejemplo se lee ─────────────────────────────────────── */
 console.log("\n📄 Lectura de CSV");
 
-const rutaCSV = path.join(__dirname, "../datos/ejemplo.csv");
-const textoCSV = fs.readFileSync(rutaCSV, "utf8");
+const archivoCSV = path.join(__dirname, "../datos/ejemplo.csv");
+const textoCSV = fs.readFileSync(archivoCSV, "utf8");
 const filas = parsearCSV(textoCSV);
 
 afirmar("CSV tiene al menos 5 filas de datos", filas.length >= 5,
@@ -123,6 +123,62 @@ const filasComillas = parsearCSV(csvConComillas);
 const hist = filasComillas.find(f => f.clave === "historia");
 afirmar("Campo con comas dentro de comillas se parsea correctamente",
   hist?.valor === "Somos una familia, con mucho gusto", hist?.valor);
+
+/* ── 5. Normalización del número de WhatsApp ────────────────────────── */
+console.log("\n📱 Normalización del número de WhatsApp");
+
+// 10 dígitos → antepone código México 52
+afirmar("10 dígitos → agrega prefijo 52",
+  normalizarNumeroWA("5551234567") === "525551234567",
+  normalizarNumeroWA("5551234567"));
+
+// 521 + 10 dígitos → queda igual (formato WA México)
+afirmar("521 + 10 dígitos → sin cambio",
+  normalizarNumeroWA("5215551234567") === "5215551234567",
+  normalizarNumeroWA("5215551234567"));
+
+// Con +, espacios y guiones → solo dígitos; si resultan 10 → agrega 52
+afirmar("+, espacios y guiones se eliminan",
+  normalizarNumeroWA("+52 155-1234-567") === "521551234567",
+  normalizarNumeroWA("+52 155-1234-567"));
+
+// Cadena vacía → cadena vacía
+afirmar("Cadena vacía → cadena vacía",
+  normalizarNumeroWA("") === "",
+  `"${normalizarNumeroWA("")}"`);
+
+/* ── 6. Conversión de fotos de Google Drive ─────────────────────────── */
+console.log("\n🖼️  Conversión de URLs de fotos");
+
+const urlDriveView = "https://drive.google.com/file/d/ABCD1234efgh/view?usp=sharing";
+const urlDriveOpen = "https://drive.google.com/open?id=ABCD1234efgh";
+const urlExterna   = "https://images.unsplash.com/photo-123?w=400";
+const urlVacia     = "";
+
+afirmar("Extrae ID de enlace /file/d/ID/view",
+  extraerIdDrive(urlDriveView) === "ABCD1234efgh",
+  extraerIdDrive(urlDriveView));
+
+afirmar("Extrae ID de enlace open?id=ID",
+  extraerIdDrive(urlDriveOpen) === "ABCD1234efgh",
+  extraerIdDrive(urlDriveOpen));
+
+afirmar("URL no-Drive pasa sin cambios",
+  normalizarFotoUrl(urlExterna) === urlExterna,
+  normalizarFotoUrl(urlExterna));
+
+afirmar("URL vacía devuelve cadena vacía",
+  normalizarFotoUrl(urlVacia) === "",
+  `"${normalizarFotoUrl(urlVacia)}"`);
+
+const thumbnailEsperado = "https://drive.google.com/thumbnail?id=ABCD1234efgh&sz=w800";
+afirmar("Enlace Drive /file/d/ → thumbnail URL",
+  normalizarFotoUrl(urlDriveView) === thumbnailEsperado,
+  normalizarFotoUrl(urlDriveView));
+
+afirmar("Enlace Drive open?id= → thumbnail URL",
+  normalizarFotoUrl(urlDriveOpen) === thumbnailEsperado,
+  normalizarFotoUrl(urlDriveOpen));
 
 /* ── Resumen ─────────────────────────────────────────── */
 console.log(`\n${"─".repeat(44)}`);
