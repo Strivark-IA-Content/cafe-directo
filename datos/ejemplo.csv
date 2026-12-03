@@ -1,0 +1,14 @@
+tipo,clave,valor,nombre,descripcion,presentacion,precio,foto_url,activo
+config,nombre_productor,Café de los Altos,,,,,,
+config,historia,"Somos tres generaciones de la misma familia en las montañas de Chiapas. Nuestro café crece bajo la sombra, entre árboles frutales y milpa. Cada bolsa se tuesta en casa el mismo día que se empaca.",,,,,,
+config,whatsapp,5215550000001,,,,,,
+config,ubicacion,"San Cristóbal de las Casas, Chiapas",,,,,,
+config,horario,"Lunes a sábado, 9 am a 5 pm",,,,,,
+config,color_principal,#5D4037,,,,,,
+config,como_pagar,"Transferencia SPEI: te mandamos la cuenta y la CLABE por WhatsApp una vez que confirmes tu pedido.",,,,,,
+config,marca_strivark,sí,,,,,,
+config,modo_demo,sí,,,,,,
+producto,,,Café de Altura,Notas cítricas y suaves,"250g molido",180,https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=400,sí
+producto,,,Café de Altura,Notas cítricas y suaves,"1kg grano entero",650,https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=400,sí
+producto,,,Café Natural Honey,Dulce y ligeramente afrutado,"250g molido",200,https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400,sí
+producto,,,Café de Mezcla,Equilibrado y versátil,"250g molido",160,https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400,sí
