@@ -77,6 +77,17 @@ function numeroWAValido(num) {
   return num.length === 12 || num.length === 13;
 }
 
+/* Acepta "si" y "sí" sin importar mayúsculas ni acento. */
+function esSi(val) {
+  const v = String(val || "").toLowerCase();
+  return v === "si" || v === "sí";
+}
+
+/* Quita $ y comas antes de convertir a número: "1,200" y "$1,200" dan 1200. */
+function sanitizarPrecio(raw) {
+  return String(raw || "").replace(/[$,\s]/g, "");
+}
+
 /* ── Cargar datos ─────────────────────────────────────────────────────────── */
 async function cargarDatos() {
   if (typeof HOJA_URL === "string" && HOJA_URL.trim() !== "") {
@@ -112,7 +123,7 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
     if (f.tipo === "config" && f.clave) {
       configuracion[f.clave.trim()] = f.valor || "";
     } else if (f.tipo === "producto" && f.nombre) {
-      const precio = parseFloat(f.precio);
+      const precio = parseFloat(sanitizarPrecio(f.precio));
       if (!isNaN(precio) && precio >= 0) {
         productos.push({
           nombre: f.nombre,
@@ -122,7 +133,7 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
           foto_url: normalizarFotoUrl(f.foto_url || ""),
           foto_fallback: extraerIdDrive(f.foto_url || "")
             ? `https://lh3.googleusercontent.com/d/${extraerIdDrive(f.foto_url)}` : "",
-          activo: (f.activo || "").toLowerCase() === "sí" || (f.activo || "").toLowerCase() === "si"
+          activo: esSi(f.activo)
         });
       }
     }
@@ -130,10 +141,15 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
 
   productos = productos.filter(p => p.activo);
 
-  const esDemo = (configuracion.modo_demo || "").toLowerCase() === "sí";
-  if (esDemo) document.body.classList.add("modo-demo");
-  // Aviso azul solo cuando NO es demo y los datos no vienen de la hoja
-  if (fuente !== "hoja" && !esDemo) document.body.classList.add("datos-respaldo");
+  const urlFueConfigurada = typeof HOJA_URL === "string" && HOJA_URL.trim() !== "";
+  const esDemo = esSi(configuracion.modo_demo);
+  // Si la URL estaba configurada pero la carga falló → aviso azul (aunque el respaldo diga demo)
+  if (urlFueConfigurada && fuente !== "hoja") {
+    document.body.classList.add("datos-respaldo");
+  } else if (esDemo) {
+    // Sin URL o carga exitosa con modo_demo=sí → franja amarilla
+    document.body.classList.add("modo-demo");
+  }
 
   aplicarConfiguracion();
   renderizarCatalogo();
@@ -173,7 +189,7 @@ function aplicarConfiguracion() {
   if (configuracion.horario) hoEl.textContent = "🕐 " + configuracion.horario;
 
   const marca = document.getElementById("strivark-marca");
-  if ((configuracion.marca_strivark || "").toLowerCase() !== "sí") {
+  if (!esSi(configuracion.marca_strivark)) {
     if (marca) marca.hidden = true;
   }
 
@@ -305,11 +321,11 @@ function construirEnlaceWA(mensaje) {
   const esBrowser = typeof document !== "undefined";
   const esDemo = esBrowser && document.body.classList.contains("modo-demo");
   const num = normalizarNumeroWA(configuracion.whatsapp || "");
-  if (esDemo || !num) {
+  if (esDemo) {
     return `https://wa.me/?text=${encodeURIComponent(mensaje)}`;
   }
-  if (!numeroWAValido(num)) {
-    return null;
+  if (!num || !numeroWAValido(num)) {
+    return null; // vacío o incompleto → aviso en lugar de enlace roto
   }
   return `https://wa.me/${num}?text=${encodeURIComponent(mensaje)}`;
 }
@@ -373,6 +389,7 @@ function escaparAtributo(str) {
 if (typeof module !== "undefined") {
   module.exports = {
     parsearCSV, parsearFila, calcularTotal, armarMensajeWA, construirEnlaceWA,
-    normalizarNumeroWA, normalizarFotoUrl, extraerIdDrive, numeroWAValido
+    normalizarNumeroWA, normalizarFotoUrl, extraerIdDrive, numeroWAValido,
+    esSi, sanitizarPrecio
   };
 }

@@ -7,7 +7,7 @@ const path = require("path");
 const fs = require("fs");
 
 // Cargar módulo como CommonJS (app.js detecta module y exporta)
-const { parsearCSV, calcularTotal, armarMensajeWA, normalizarNumeroWA, normalizarFotoUrl, extraerIdDrive, numeroWAValido } = require("../js/app.js");
+const { parsearCSV, calcularTotal, armarMensajeWA, normalizarNumeroWA, normalizarFotoUrl, extraerIdDrive, numeroWAValido, esSi, sanitizarPrecio } = require("../js/app.js");
 
 let ok = 0;
 let fail = 0;
@@ -180,8 +180,49 @@ afirmar("Enlace Drive open?id= → thumbnail URL",
   normalizarFotoUrl(urlDriveOpen) === thumbnailEsperado,
   normalizarFotoUrl(urlDriveOpen));
 
-/* ── 7. Validación de número WA (plantilla con X's) ─────────────────────── */
-console.log("\n🔢 Validación de número de WhatsApp");
+/* ── 7. sanitizarPrecio ──────────────────────────────────────────────────── */
+console.log("\n💲 sanitizarPrecio");
+
+afirmar("'1,200' → '1200'",   sanitizarPrecio("1,200")   === "1200",   sanitizarPrecio("1,200"));
+afirmar("'$1,200' → '1200'",  sanitizarPrecio("$1,200")  === "1200",   sanitizarPrecio("$1,200"));
+afirmar("'1200' → '1200'",    sanitizarPrecio("1200")    === "1200",   sanitizarPrecio("1200"));
+afirmar("'180.50' → '180.50'",sanitizarPrecio("180.50")  === "180.50", sanitizarPrecio("180.50"));
+afirmar("parseFloat('1,200') con sanitizar = 1200",
+  parseFloat(sanitizarPrecio("1,200")) === 1200,
+  parseFloat(sanitizarPrecio("1,200")));
+
+/* ── 8. esSi ─────────────────────────────────────────────────────────────── */
+console.log("\n✅ esSi");
+
+afirmar("esSi('sí') = true",  esSi("sí")  === true,  `${esSi("sí")}`);
+afirmar("esSi('si') = true",  esSi("si")  === true,  `${esSi("si")}`);
+afirmar("esSi('SÍ') = true",  esSi("SÍ")  === true,  `${esSi("SÍ")}`);
+afirmar("esSi('SI') = true",  esSi("SI")  === true,  `${esSi("SI")}`);
+afirmar("esSi('no') = false", esSi("no")  === false, `${esSi("no")}`);
+afirmar("esSi('') = false",   esSi("")    === false,  `${esSi("")}`);
+
+/* ── 9. Número con espacios (formato del manual) ─────────────────────────── */
+console.log("\n📱 Número con espacios");
+
+afirmar("'52 55 1234 5678' → '525512345678'",
+  normalizarNumeroWA("52 55 1234 5678") === "525512345678",
+  normalizarNumeroWA("52 55 1234 5678"));
+afirmar("'525512345678' (12 dígitos) es válido",
+  numeroWAValido("525512345678") === true,
+  `length: ${"525512345678".length}`);
+
+/* ── 10. WA vacío = inválido en no-demo ──────────────────────────────────── */
+console.log("\n⚠️  WA vacío");
+
+afirmar("cadena vacía normaliza a ''",
+  normalizarNumeroWA("") === "",
+  `"${normalizarNumeroWA("")}"`);
+afirmar("'0 dígitos' no es válido",
+  numeroWAValido("") === false,
+  `length: ${("").length}`);
+
+/* ── 11. Validación de número WA (plantilla con X's) ────────────────────── */
+console.log("\n🔢 Validación de número de WhatsApp (plantilla con X's)");
 
 // La plantilla trae "52XXXXXXXXXX"; al quitar no-dígitos quedan sólo "52"
 afirmar("52XXXXXXXXXX → quita X → '52' (plantilla sin rellenar)",

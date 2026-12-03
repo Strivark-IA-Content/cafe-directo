@@ -23,6 +23,7 @@ Descarga la plantilla:
 **[plantilla-tienda.csv](https://github.com/Strivark-IA-Content/cafe-directo/releases/latest/download/plantilla-tienda.csv)**
 
 No la abras con Excel ni con Numbers: pueden cambiar los acentos y los números.
+Si se abre sola en Excel, ciérrala sin guardar.
 
 Abre **sheets.new** en tu navegador (con tu cuenta de Google). Se crea una hoja vacía.
 
@@ -63,15 +64,17 @@ La columna **C** es donde pones tu información.
 |---|---|
 | `nombre_productor` | El nombre de tu negocio o familia |
 | `historia` | 3 a 5 líneas sobre ti: de dónde eres, cómo cultivas |
-| `whatsapp` | Reemplaza las X por tus 10 dígitos (formato: `52` seguido de tu número a 10 dígitos) |
+| `whatsapp` | `52` y tus 10 dígitos, con o sin espacios — por ejemplo `52 55 1234 5678` |
 | `ubicacion` | Tu ciudad y estado, o referencia aproximada |
 | `horario` | Tus días y horas de atención |
-| `color_principal` | Color de tu marca en código hex (ej. `#5D4037`) |
+| `color_principal` | Código hex de tu marca (ej. `#5D4037`). Si no tienes uno, busca "selector de color" en Google y copia el valor del campo HEX |
 | `como_pagar` | Cómo quieres recibir el pago (texto libre) |
 | `marca_strivark` | Deja `sí` para mostrar "Plantilla libre de Strivark"; pon `no` para ocultarlo |
 
 Después edita las filas que dicen `producto` en la columna **A**.
 Llena cada producto con su nombre, presentación, precio y la URL de la foto.
+
+El precio va **sin signo de pesos ni comas**: escribe `1200`, no `$1,200`.
 
 La columna **`activo`** (última) controla si el producto aparece en la tienda:
 - `sí` → visible para tus clientes
@@ -80,7 +83,8 @@ La columna **`activo`** (última) controla si el producto aparece en la tienda:
 **Fotos — cómo agregar la tuya:**
 
 Sube tu foto a Google Drive.
-Abre la foto → clic derecho → **Compartir → Cualquier persona con el enlace puede ver** → **Copiar enlace**.
+Abre la foto → clic derecho → **Compartir** → en la sección *Acceso general* elige
+**Cualquier persona que tenga el vínculo** y el rol **Lector** → **Copiar vínculo**.
 
 Pega ese enlace directamente en la columna `foto_url`. La dirección se verá así:
 `https://drive.google.com/file/d/ABCDEF123/view?usp=sharing`
@@ -117,6 +121,9 @@ Si aparece un aviso de confirmación, acepta.
 Copia el enlace largo que aparece debajo. Empieza con:
 `https://docs.google.com/spreadsheets/d/...`
 
+> **Qué queda público:** todo lo que hay en esa pestaña, incluso los productos con `activo = no`
+> y cualquier nota que hayas escrito. No pongas datos personales ahí.
+
 > **Lo que ves al terminar:**
 > Tienes un enlace copiado en el portapapeles.
 
@@ -152,7 +159,8 @@ Se crea una carpeta llamada `cafe-directo-tienda` (o similar). Dentro verás:
 **Acción:**
 Abre el archivo `config.js` que está dentro de la carpeta que descomprimiste.
 
-Ábrelo con el Bloc de notas (Windows) o TextEdit (Mac).
+No le des doble clic: en Mac abre el navegador. Haz **clic derecho → Abrir con →
+Bloc de notas** (Windows) o **Editor de Texto** (Mac).
 
 Verás esta línea:
 ```
@@ -160,6 +168,7 @@ const HOJA_URL = "";
 ```
 
 Pega tu enlace entre las dos comillas. No borres las comillas ni el punto y coma.
+Asegúrate de que sean comillas rectas `"`, no tipográficas `"` `"` (algunos editores las cambian solas).
 Debe quedar así:
 ```
 const HOJA_URL = "https://docs.google.com/spreadsheets/d/TU_ENLACE";
@@ -238,8 +247,9 @@ Llena tu nombre y colonia.
 Toca **Pedir por WhatsApp**.
 
 > **Lo que ves al terminar:**
-> Se abre WhatsApp con un mensaje ya escrito que incluye los productos,
-> el total y tus datos.
+> Se abre WhatsApp con el chat directo a tu número y un mensaje ya escrito.
+> Si en cambio te pide elegir a quién mandar el mensaje, la tienda no está leyendo tu hoja —
+> revisa que el enlace en `config.js` esté bien pegado (Paso 5).
 
 📸 *Captura que tú debes tomar:*
 > Tu tienda abierta en el celular, con un producto en el carrito.
@@ -271,10 +281,10 @@ La página se actualiza sola cada vez que alguien la abre.
 
 **El botón de WhatsApp dice que falta el número**
 → Todavía tienes las X en la fila `whatsapp` de tu hoja.
-→ Reemplaza `52XXXXXXXXXX` por `52` seguido de tus 10 dígitos.
+→ Reemplaza `52XXXXXXXXXX` por `52` y exactamente 10 dígitos, sin X.
 
-**La página muestra productos de ejemplo aunque configuré mi hoja**
-→ El enlace de tu hoja no está bien pegado en `config.js`.
+**Sale la franja amarilla "Demo con datos de ejemplo" aunque ya pusiste tus datos**
+→ El enlace de tu hoja no está bien pegado en `config.js`, o la hoja no se pudo cargar.
 → Verifica que el enlace empiece con `https://docs.google.com/spreadsheets/d/`
 → Verifica que publicaste la hoja como CSV (Paso 3).
 
@@ -283,8 +293,8 @@ La página se actualiza sola cada vez que alguien la abre.
 → Verifica que el precio sea solo números, sin $ ni puntos (ejemplo: `180`, no `$180`).
 
 **El botón de WhatsApp no hace nada**
-→ Verifica que el número de WhatsApp en tu hoja tenga el código del país.
-→ Ejemplo correcto para México: `521` + tu número de 10 dígitos.
+→ Verifica que el número en tu hoja tenga el código del país.
+→ Formato correcto para México: `52` seguido de 10 dígitos (ej. `52 55 1234 5678`).
 
 **La foto del producto no aparece**
 → Verifica que el enlace de la foto sea de Google Drive y esté configurado como "Cualquier persona con el enlace puede ver".
@@ -296,4 +306,4 @@ La página se actualiza sola cada vez que alguien la abre.
 
 ---
 
-*¿Una duda o un error? Abre un reporte en [github.com/Strivark-IA-Content/cafe-directo/issues](https://github.com/Strivark-IA-Content/cafe-directo/issues)*
+*¿Una duda o un error? Abre un reporte en [github.com/Strivark-IA-Content/cafe-directo/issues](https://github.com/Strivark-IA-Content/cafe-directo/issues) — GitHub te pide crear una cuenta gratuita si aún no tienes una.*
