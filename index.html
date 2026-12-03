@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tienda de café directo del productor. Haz tu pedido por WhatsApp.">
+  <title>Tienda de café</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- Franja demo (solo cuando modo_demo=sí) -->
+  <div id="franja-demo" role="status">
+    🧪 Demo con datos de ejemplo · No es una tienda real
+  </div>
+
+  <!-- Aviso cuando se usan datos de respaldo -->
+  <div id="aviso-respaldo" role="status">
+    ℹ️ Usando datos de ejemplo. Para ver tu tienda en vivo, sube la página a tu hosting.
+  </div>
+
+  <!-- Portada -->
+  <header id="portada" aria-label="Portada de la tienda">
+    <div id="portada-contenido">
+      <h1 id="portada-nombre">Tienda de café</h1>
+      <p>Directo del productor · Pide por WhatsApp</p>
+    </div>
+  </header>
+
+  <!-- Estado de carga -->
+  <div id="cargando" role="status" aria-live="polite">
+    <div class="spinner" aria-hidden="true"></div>
+    <p>Cargando tienda…</p>
+  </div>
+
+  <!-- Contenido principal (oculto hasta que carguen los datos) -->
+  <main id="app-contenido" hidden>
+
+    <!-- Historia -->
+    <section id="historia" aria-labelledby="historia-titulo">
+      <h2 id="historia-titulo">Nuestra historia</h2>
+      <p id="historia-texto"></p>
+    </section>
+
+    <!-- Catálogo -->
+    <section id="catalogo" aria-labelledby="catalogo-titulo">
+      <h2 id="catalogo-titulo">Nuestro café</h2>
+      <ul id="catalogo-lista" aria-label="Catálogo de productos"></ul>
+    </section>
+
+    <!-- Resumen del carrito (aparece cuando hay productos) -->
+    <div id="resumen" aria-label="Resumen de tu pedido" aria-live="polite">
+      <h2 style="margin-bottom:.6rem">Tu pedido</h2>
+      <ul id="resumen-lista"></ul>
+      <p id="resumen-total"></p>
+    </div>
+
+    <!-- Formulario -->
+    <section id="formulario" aria-labelledby="form-titulo">
+      <h2 id="form-titulo">Tus datos para el pedido</h2>
+      <form id="form-pedido" novalidate>
+        <div class="campo">
+          <label for="campo-nombre">Tu nombre</label>
+          <input type="text" id="campo-nombre" name="nombre"
+            placeholder="Ej. María González" autocomplete="name" required
+            aria-required="true">
+        </div>
+        <div class="campo">
+          <label for="campo-zona">Colonia o municipio</label>
+          <input type="text" id="campo-zona" name="zona"
+            placeholder="Ej. Col. Centro, Xalapa" required aria-required="true">
+        </div>
+        <div class="campo">
+          <label>¿Cómo recibes tu pedido?</label>
+          <div class="campo-radio" role="radiogroup" aria-label="Tipo de entrega">
+            <label>
+              <input type="radio" name="entrega" value="entrega a domicilio" checked>
+              Entrega a domicilio
+            </label>
+            <label>
+              <input type="radio" name="entrega" value="paso a recoger">
+              Paso a recoger
+            </label>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- Botón de WhatsApp -->
+    <div id="btn-wa-contenedor">
+      <button id="btn-wa" type="submit" form="form-pedido"
+        aria-label="Enviar pedido por WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+          viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15
+            -.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075
+            -.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059
+            -.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52
+            .149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52
+            -.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51
+            -.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372
+            -.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074
+            .149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625
+            .712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413
+            .248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+          <path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.117 1.526 5.845L.044 23.956
+            a.5.5 0 0 0 .613.613l6.111-1.482A11.943 11.943 0 0 0 12 24
+            c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818
+            c-1.9 0-3.676-.518-5.192-1.42l-.372-.22-3.863.936.953-3.782
+            -.243-.389A9.797 9.797 0 0 1 2.182 12C2.182 6.577 6.577 2.182 12 2.182
+            S21.818 6.577 21.818 12 17.423 21.818 12 21.818z"/>
+        </svg>
+        Pedir por WhatsApp
+      </button>
+    </div>
+
+    <!-- Cómo pagar -->
+    <section id="como-pagar" aria-labelledby="pagar-titulo">
+      <h2 id="pagar-titulo">Cómo pagar</h2>
+      <p id="como-pagar-texto"></p>
+    </section>
+
+  </main>
+
+  <!-- Pie de página -->
+  <footer>
+    <div>
+      <p id="pie-ubicacion"></p>
+      <p id="pie-horario"></p>
+    </div>
+    <p id="strivark-marca">
+      Plantilla libre de <a href="https://github.com/Strivark-IA-Content" target="_blank" rel="noopener">Strivark</a>
+    </p>
+  </footer>
+
+  <!-- Botón flotante -->
+  <button id="btn-flotante" aria-label="Ver mi pedido" type="button">
+    Ver pedido
+  </button>
+
+  <!-- Fallback sin JavaScript -->
+  <noscript>
+    <style>
+      #cargando, #app-contenido, #btn-flotante { display: none !important; }
+      #noscript-catalogo { display: block !important; }
+    </style>
+    <section id="noscript-catalogo" aria-label="Catálogo (versión sin JavaScript)">
+      <h2>Nuestro café</h2>
+      <p style="margin-bottom:1rem;color:#555">
+        Para usar el carrito, activa JavaScript. También puedes escribirnos directamente:
+      </p>
+      <p>
+        <a href="https://wa.me/" style="display:inline-block;padding:.8rem 1.4rem;background:#25D366;color:#fff;border-radius:28px;font-weight:700;text-decoration:none">
+          Escribirnos por WhatsApp
+        </a>
+      </p>
+    </section>
+  </noscript>
+
+  <!-- Scripts -->
+  <script src="config.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
