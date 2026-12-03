@@ -59,8 +59,9 @@ const HOJA_URL = "PEGA_TU_ENLACE_AQUI";
 Recomendamos **Cloudflare Pages** (gratuito, permite uso comercial, carga rápido en México):
 
 1. Crea una cuenta en [cloudflare.com](https://www.cloudflare.com) *(gratuita)*.
-2. Ve a **Workers & Pages → Create → Pages → Upload assets**.
-3. Arrastra la carpeta de tu tienda (o comprime en `.zip` y súbela).
+2. Ve a **Workers & Pages → Create → Pages → Direct Upload**.
+   *(El menú puede mostrar Workers primero; busca la pestaña Pages.)*
+3. Comprime la carpeta de tu tienda en un `.zip` y arrástrala, o selecciónala.
 4. Cloudflare te da una URL del tipo `tu-tienda.pages.dev`.
 
 ¡Listo! Cuando cambies precios en la hoja, la página se actualiza sola.
