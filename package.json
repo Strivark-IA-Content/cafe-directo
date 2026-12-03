@@ -1,0 +1,16 @@
+{
+  "name": "cafe-directo",
+  "version": "1.0.0",
+  "description": "Plantilla gratuita para que productores pequeños de café vendan directo por WhatsApp.",
+  "scripts": {
+    "test": "node pruebas/pruebas.js",
+    "capturas": "node pruebas/capturas.js"
+  },
+  "keywords": ["cafe", "whatsapp", "plantilla", "mexico"],
+  "author": "Azahid García",
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "playwright": "^1.65.2"
+  }
+}
