@@ -71,6 +71,12 @@ function normalizarNumeroWA(raw) {
   return num;
 }
 
+/* Número válido: 12 dígitos (52 + 10) o 13 (521 + 10).
+   "52XXXXXXXXXX" → strip → "52" → inválido → se pide al productor que complete su hoja. */
+function numeroWAValido(num) {
+  return num.length === 12 || num.length === 13;
+}
+
 /* ── Cargar datos ─────────────────────────────────────────────────────────── */
 async function cargarDatos() {
   if (typeof HOJA_URL === "string" && HOJA_URL.trim() !== "") {
@@ -293,13 +299,17 @@ function armarMensajeWA(carritoLocal, productosLocal, nombre, zona, tipoEntrega)
 }
 
 /* En modo demo, el botón abre WhatsApp sin número para que nadie reciba
-   mensajes de prueba por error. El usuario elige a quién mandarlo. */
+   mensajes de prueba por error. El usuario elige a quién mandarlo.
+   Devuelve null si el número existe pero es inválido (p. ej. aún tiene las X de la plantilla). */
 function construirEnlaceWA(mensaje) {
   const esBrowser = typeof document !== "undefined";
   const esDemo = esBrowser && document.body.classList.contains("modo-demo");
   const num = normalizarNumeroWA(configuracion.whatsapp || "");
   if (esDemo || !num) {
     return `https://wa.me/?text=${encodeURIComponent(mensaje)}`;
+  }
+  if (!numeroWAValido(num)) {
+    return null;
   }
   return `https://wa.me/${num}?text=${encodeURIComponent(mensaje)}`;
 }
@@ -331,6 +341,10 @@ if (typeof document !== "undefined") {
 
       const mensaje = armarMensajeWA(carrito, productos, nombre, zona, tipoEntrega);
       const enlace = construirEnlaceWA(mensaje);
+      if (enlace === null) {
+        alert("Falta configurar el número de WhatsApp en tu hoja.");
+        return;
+      }
       window.open(enlace, "_blank", "noopener");
     });
   });
@@ -359,6 +373,6 @@ function escaparAtributo(str) {
 if (typeof module !== "undefined") {
   module.exports = {
     parsearCSV, parsearFila, calcularTotal, armarMensajeWA, construirEnlaceWA,
-    normalizarNumeroWA, normalizarFotoUrl, extraerIdDrive
+    normalizarNumeroWA, normalizarFotoUrl, extraerIdDrive, numeroWAValido
   };
 }

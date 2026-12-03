@@ -26,11 +26,16 @@ recibir pedidos por WhatsApp, sin necesidad de programar ni contratar a nadie.
 
 ## Cómo empezar
 
-**Paso 1 — Haz tu copia de la hoja de Google**
+**Paso 1 — Crea tu hoja con la plantilla**
 
-1. Abre [esta plantilla de Google Sheets]({{ENLACE_PLANTILLA}}).
-2. En el menú, haz clic en **Archivo → Hacer una copia**.
-3. La copia queda guardada en tu propio Google Drive.
+1. Descarga [plantilla-tienda.csv](https://github.com/Strivark-IA-Content/cafe-directo/releases/latest/download/plantilla-tienda.csv).
+   No la abras con Excel ni Numbers antes de importarla.
+2. Abre **sheets.new** con tu cuenta de Google y ponle nombre.
+3. Ve a **Archivo → Importar → Subir** y arrastra el CSV.
+4. En la ventana de importación elige: *Reemplazar hoja actual*, *Detectar automáticamente*, y **desmarca** *Convertir texto en números, fechas y fórmulas*.
+5. Haz clic en **Importar datos**.
+
+La hoja es tuya y vive en tu cuenta. Nosotros no vemos tus datos.
 
 **Paso 2 — Llena tus datos**
 

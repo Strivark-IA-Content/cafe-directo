@@ -1,0 +1,13 @@
+tipo,clave,valor,nombre,descripcion,presentacion,precio,foto_url,activo
+config,nombre_productor,Nombre de tu finca o familia,,,,,,
+config,historia,"Escribe aquí de 3 a 5 líneas sobre ti: quiénes son, dónde crece su café y cómo lo trabajan.",,,,,,
+config,whatsapp,52XXXXXXXXXX,,,,,,
+config,ubicacion,"Municipio, Estado",,,,,,
+config,horario,"Lunes a sábado, 9 am a 5 pm",,,,,,
+config,color_principal,#5D4037,,,,,,
+config,como_pagar,Transferencia SPEI: te mandamos la cuenta y la CLABE por WhatsApp cuando confirmes tu pedido.,,,,,,
+config,marca_strivark,sí,,,,,,
+config,modo_demo,no,,,,,,
+producto,,,Café de Altura,Notas cítricas y suaves,250g molido,180,https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=400,sí
+producto,,,Café de Altura,Notas cítricas y suaves,1kg grano entero,650,https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=400,sí
+producto,,,Café Natural Honey,Dulce y ligeramente afrutado,250g molido,200,https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400,no

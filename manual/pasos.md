@@ -15,25 +15,39 @@ No necesitas saber programar.
 
 ---
 
-## Paso 1 — Haz tu copia de la hoja de Google
+## Paso 1 — Crea tu hoja con la plantilla
 
 **Acción:**
-Abre este enlace: `{{ENLACE_PLANTILLA}}`
+Descarga la plantilla:
 
-Haz clic en **Archivo → Hacer una copia**.
+**[plantilla-tienda.csv](https://github.com/Strivark-IA-Content/cafe-directo/releases/latest/download/plantilla-tienda.csv)**
 
-Ponle el nombre que quieras, por ejemplo: `Mi tienda de café`.
+No la abras con Excel ni con Numbers: pueden cambiar los acentos y los números.
 
-Haz clic en **Hacer una copia**.
+Abre **sheets.new** en tu navegador (con tu cuenta de Google). Se crea una hoja vacía.
+
+Ponle nombre arriba a la izquierda, por ejemplo: `Mi tienda de café`.
+
+Ve a **Archivo → Importar → pestaña Subir** y arrastra el archivo `plantilla-tienda.csv`.
+
+En la ventana que aparece elige:
+- **Ubicación de la importación:** Reemplazar hoja actual *(por confirmar con captura)*
+- **Tipo de separador:** Detectar automáticamente *(por confirmar con captura)*
+- **Convertir texto en números, fechas y fórmulas:** DESMARCADA *(por confirmar con captura)*
+
+La casilla de conversión va desmarcada para que tu número de WhatsApp y tus precios queden exactamente como los escribes.
+
+Haz clic en **Importar datos**.
+
+> La hoja es tuya y vive en tu cuenta. Nosotros no vemos tus datos.
 
 > **Lo que ves al terminar:**
-> Se abre una nueva hoja de cálculo en tu Google Drive.
-> En la barra de arriba dice el nombre que le pusiste.
+> Tu hoja con las columnas `tipo | clave | valor | nombre | ...` y filas de ejemplo listas para cambiar.
 
 📸 *Captura que tú debes tomar:*
-> Pantalla de la hoja de Google ya copiada, mostrando las columnas
-> `tipo | clave | valor | nombre | ...` y filas con datos de ejemplo.
-> Guárdala como `06_hoja_google_copiada.png`.
+> La ventana "Importar archivo" con las tres opciones como se indican,
+> antes de hacer clic en Importar datos.
+> Guárdala como `06_importar_plantilla.png`.
 
 ---
 
@@ -49,16 +63,19 @@ La columna **C** es donde pones tu información.
 |---|---|
 | `nombre_productor` | El nombre de tu negocio o familia |
 | `historia` | 3 a 5 líneas sobre ti: de dónde eres, cómo cultivas |
-| `whatsapp` | Tu número con código de país, sin espacios ni + (ej. `5219XXXXXXXXX`) |
+| `whatsapp` | Reemplaza las X por tus 10 dígitos (formato: `52` seguido de tu número a 10 dígitos) |
 | `ubicacion` | Tu ciudad y estado, o referencia aproximada |
 | `horario` | Tus días y horas de atención |
 | `color_principal` | Color de tu marca en código hex (ej. `#5D4037`) |
 | `como_pagar` | Cómo quieres recibir el pago (texto libre) |
 | `marca_strivark` | Deja `sí` para mostrar "Plantilla libre de Strivark"; pon `no` para ocultarlo |
-| `modo_demo` | **Cambia `sí` a `no`** para que desaparezca el aviso amarillo |
 
 Después edita las filas que dicen `producto` en la columna **A**.
 Llena cada producto con su nombre, presentación, precio y la URL de la foto.
+
+La columna **`activo`** (última) controla si el producto aparece en la tienda:
+- `sí` → visible para tus clientes
+- `no` → oculto sin borrarlo (útil cuando se agota o es de temporada)
 
 **Fotos — cómo agregar la tuya:**
 
@@ -239,8 +256,13 @@ La página se actualiza sola cada vez que alguien la abre.
 
 ## Si algo falla
 
-**La página abre pero muestra el aviso amarillo "Demo con datos de ejemplo"**
-→ Verifica que en tu hoja de Google la fila con clave `modo_demo` diga `no` en la columna C.
+**Los acentos salen raros (Ã©, Ã±) en tu hoja**
+→ Abriste el archivo con Excel o Numbers antes de importarlo, lo que cambió la codificación.
+→ Descarga la plantilla otra vez e impórtala directo en Google Sheets sin abrirla antes.
+
+**El botón de WhatsApp dice que falta el número**
+→ Todavía tienes las X en la fila `whatsapp` de tu hoja.
+→ Reemplaza `52XXXXXXXXXX` por `52` seguido de tus 10 dígitos.
 
 **La página muestra productos de ejemplo aunque configuré mi hoja**
 → El enlace de tu hoja no está bien pegado en `config.js`.

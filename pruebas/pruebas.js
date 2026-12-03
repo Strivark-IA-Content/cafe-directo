@@ -7,7 +7,7 @@ const path = require("path");
 const fs = require("fs");
 
 // Cargar módulo como CommonJS (app.js detecta module y exporta)
-const { parsearCSV, calcularTotal, armarMensajeWA, normalizarNumeroWA, normalizarFotoUrl, extraerIdDrive } = require("../js/app.js");
+const { parsearCSV, calcularTotal, armarMensajeWA, normalizarNumeroWA, normalizarFotoUrl, extraerIdDrive, numeroWAValido } = require("../js/app.js");
 
 let ok = 0;
 let fail = 0;
@@ -179,6 +179,26 @@ afirmar("Enlace Drive /file/d/ → thumbnail URL",
 afirmar("Enlace Drive open?id= → thumbnail URL",
   normalizarFotoUrl(urlDriveOpen) === thumbnailEsperado,
   normalizarFotoUrl(urlDriveOpen));
+
+/* ── 7. Validación de número WA (plantilla con X's) ─────────────────────── */
+console.log("\n🔢 Validación de número de WhatsApp");
+
+// La plantilla trae "52XXXXXXXXXX"; al quitar no-dígitos quedan sólo "52"
+afirmar("52XXXXXXXXXX → quita X → '52' (plantilla sin rellenar)",
+  normalizarNumeroWA("52XXXXXXXXXX") === "52",
+  `"${normalizarNumeroWA("52XXXXXXXXXX")}"`);
+
+afirmar("'52' (2 dígitos) → número inválido",
+  numeroWAValido("52") === false,
+  `length: ${"52".length}`);
+
+afirmar("'5215550000001' (13 dígitos) → número válido",
+  numeroWAValido("5215550000001") === true,
+  `length: ${"5215550000001".length}`);
+
+afirmar("'525551234567' (12 dígitos) → número válido",
+  numeroWAValido("525551234567") === true,
+  `length: ${"525551234567".length}`);
 
 /* ── Resumen ─────────────────────────────────────────── */
 console.log(`\n${"─".repeat(44)}`);
